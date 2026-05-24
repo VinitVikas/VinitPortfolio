@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinit AI Prompt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b89a5e;
+    --gold-light: #d4b87a;
+    --dark: #0f0f0f;
+    --dark2: #181818;
+    --dark3: #222;
+    --text: #e8e2d9;
+    --text-muted: #9a9080;
+    --border: rgba(184,154,94,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 48px 80px;
+  }
+
+  /* TOP BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* HERO HEADER */
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 40px;
+  }
+
+  /* META ROW */
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 3px; }
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .meta-value { font-size: 13px; color: var(--text); font-weight: 400; }
+
+  /* PROJECT BRIEF */
+  .brief-box {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    border-radius: 4px;
+    margin-bottom: 48px;
+  }
+  .brief-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #d8d0c4;
+    font-style: italic;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 52px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    font-style: italic;
+    min-width: 28px;
+  }
+  .section-title-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* GLOBAL PROMPT BOX */
+  .global-box {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+  }
+  .global-box p {
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #ccc5b9;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(184,154,94,0.1);
+    color: var(--gold-light);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    margin: 3px 3px 3px 0;
+    border: 1px solid rgba(184,154,94,0.25);
+  }
+  .tags-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 0; }
+
+  /* IMAGE CARD */
+  .image-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .image-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .card-header {
+    padding: 20px 28px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+  .card-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.2px;
+  }
+  .card-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .card-body { padding: 28px; }
+
+  /* GENERATED IMAGE STYLING */
+  .generated-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(184,154,94,0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  /* PROMPT TEXT */
+  .prompt-text {
+    font-size: 13.5px;
+    line-height: 1.95;
+    color: #cfc9be;
+    margin-bottom: 24px;
+    font-style: italic;
+    border-left: 2px solid rgba(184,154,94,0.3);
+    padding-left: 16px;
+  }
+
+  /* SPEC GRID */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .spec-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 12px 14px;
+    border-radius: 5px;
+  }
+  .spec-key {
+    font-size: 9.5px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+  .spec-val {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* NOTES */
+  .note {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 18px;
+    background: rgba(184,154,94,0.04);
+    border: 1px solid rgba(184,154,94,0.12);
+    border-radius: 5px;
+    margin-top: 16px;
+  }
+  .note-icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+  .note-text { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+  /* SOFTWARE ROW */
+  .software-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .sw-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 60px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .footer-right {
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .page { padding: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="badge"><span class="badge-dot"></span> AI Image Prompt Document</div>
+
+  <h1 class="hero-title">The Meridian Residences<br><em>Brochure Prompt By Vinit</em></h1>
+  <div class="hero-sub">Real Estate · Luxury High-Rise · AI Image Generation</div>
+  <div class="divider"></div>
+
+  <div class="meta-row">
+    <div class="meta-item">
+      <span class="meta-label">Project Type</span>
+      <span class="meta-value">Luxury Residential Brochure</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Format</span>
+      <span class="meta-value">A4 · 8-Page Fold</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Total Visuals</span>
+      <span class="meta-value">6 Hero Images</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Style Direction</span>
+      <span class="meta-value">Cinematic Realism</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Render Engine</span>
+      <span class="meta-value">Midjourney v6 / DALL·E 3</span>
+    </div>
+  </div>
+
+  <div class="brief-box">
+    <p>"A premium real estate brochure for 'The Meridian Residences' — a 42-storey luxury high-rise tower located in a modern metropolitan skyline. The visual language must communicate exclusivity, architectural precision, and aspirational urban living. Every image should feel like a cinematic still frame from a high-budget architectural film."</p>
+  </div>
+
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title-text">Global Style Parameters</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="global-box">
+      <p>All images must follow a unified visual language: <strong>cinematic architectural photography</strong> with ultra-realistic rendering. Colour grade should lean towards cool slate-grey tones in exterior shots and warm amber-ivory tones in interior shots. The overall mood is <strong>quiet luxury</strong> — restrained, precise, and intentional. No lens distortion unless specified. All images should feel print-ready at 300 DPI.</p>
+      <div class="tags-row">
+        <span class="tag">Photorealistic</span>
+        <span class="tag">Cinematic Colour Grade</span>
+        <span class="tag">8K Resolution</span>
+        <span class="tag">300 DPI</span>
+        <span class="tag">No Watermarks</span>
+        <span class="tag">No Text Overlays</span>
+        <span class="tag">Architectural Realism</span>
+        <span class="tag">Clean Sky / Neutral BG</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title-text">Individual Image Prompts</span>
+      <div class="section-line"></div>
+    </div>
+
+
+    <div class="image-card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Image 01 — Hero Exterior / Cover Shot</div>
+        </div>
+        <div class="card-type">Full Bleed · Cover</div>
+      </div>
+      <div class="card-body">
+        <img class="generated-image" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80" alt="Hero Exterior Architecture">
+        <div class="prompt-text">
+          A 42-storey luxury glass and steel residential tower standing against a cinematic dusk sky in a modern metropolitan city. The building facade features floor-to-ceiling curtain wall glazing with subtle geometric bronze fins running vertically. Shot from a low three-quarter angle, slightly below eye level, making the tower appear monumental and aspirational. The surrounding cityscape is softly blurred in the background. Warm amber and deep violet tones fill the sky, with the building's interior lighting glowing softly through the glass. Perfectly still, no people, no cars. Photorealistic architectural CGI, Hasselblad medium format feel, sharp foreground detail with gradual depth compression.
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Camera Angle</div>
+            <div class="spec-val">Low three-quarter angle, 15° tilt upward</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Focal Length</div>
+            <div class="spec-val">35mm (slight wide, no distortion)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Aperture</div>
+            <div class="spec-val">f/8 — deep focus, full building sharp</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Lighting</div>
+            <div class="spec-val">Golden hour / blue hour transition, warm side-rim light</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Depth of Field</div>
+            <div class="spec-val">Infinite — sharp from foreground to tower tip</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Colour Grade</div>
+            <div class="spec-val">Cool slate base, amber sky highlight, slight teal shadow</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Mood</div>
+            <div class="spec-val">Monumental, aspirational, cinematic stillness</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Time of Day</div>
+            <div class="spec-val">Dusk — 20 minutes after sunset</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Style Ref</div>
+            <div class="spec-val">Hufton + Crow architectural photography</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="image-card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Image 02 — Aerial / Drone Perspective</div>
+        </div>
+        <div class="card-type">Interior Spread · Page 2</div>
+      </div>
+      <div class="card-body">
+        <img class="generated-image" src="https://images.unsplash.com/photo-1542361345-89e58247f2d5?auto=format&fit=crop&w=1200&q=80" alt="Aerial Drone Perspective Rooftop">
+        <div class="prompt-text">
+          Aerial drone photography perspective looking straight down at the rooftop of a luxury residential skyscraper surrounded by a dense modern city grid. The rooftop features a infinity-edge swimming pool, a landscaped sky garden with trimmed hedges and palm trees, and a private terrace lounge area with premium outdoor furniture. The city below stretches endlessly in all directions, captured in a haze of morning light. Shot from directly above at a slight 20-degree tilt. The pool water is a vivid electric turquoise. Photorealistic, ultra-sharp details on the rooftop, gentle motion blur on the city below.
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Camera Angle</div>
+            <div class="spec-val">Aerial nadir / 20° offset tilt, top-down</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Focal Length</div>
+            <div class="spec-val">24mm wide — expansive sky view</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Aperture</div>
+            <div class="spec-val">f/5.6 — rooftop sharp, city softly compressed</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Lighting</div>
+            <div class="spec-val">Soft overcast morning light, even shadows, no harsh sun</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Depth of Field</div>
+            <div class="spec-val">Rooftop in sharp focus, foreground city bokeh</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Colour Grade</div>
+            <div class="spec-val">Fresh daylight, neutral white balance, vivid pool teal</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Mood</div>
+            <div class="spec-val">Elevation, exclusivity, expansive urban ownership</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Time of Day</div>
+            <div class="spec-val">9:00 AM — soft morning golden diffusion</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Style Ref</div>
+            <div class="spec-val">DJI Inspire 3 drone cinematic look</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="image-card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Image 03 — Master Bedroom Interior</div>
+        </div>
+        <div class="card-type">Interior · Page 3–4</div>
+      </div>
+      <div class="card-body">
+        <img class="generated-image" src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80" alt="Master Bedroom Interior">
+        <div class="prompt-text">
+          Interior photography of a luxury master bedroom inside a high-rise apartment on the 35th floor. The room features floor-to-ceiling panoramic windows spanning the full wall, revealing a sweeping city skyline at twilight. King-size bed with cream linen and premium throw pillows centered in frame. Bedside tables with sculptural brass lamps casting a warm ambient glow. Herringbone light oak flooring. Textured plaster accent wall behind the headboard in warm greige. The composition draws the eye from the bed toward the glowing cityscape outside. No clutter. Extremely high-end interior photography feel, editorial quality.
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Camera Angle</div>
+            <div class="spec-val">Eye-level, centered, slightly elevated at 5ft height</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Focal Length</div>
+            <div class="spec-val">28mm — wide enough to capture room depth</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Aperture</div>
+            <div class="spec-val">f/4 — foreground sharp, window view softly glowing</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Lighting</div>
+            <div class="spec-val">Warm interior ambient light balanced with cool twilight exterior glow</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Depth of Field</div>
+            <div class="spec-val">Bed in sharp focus, window city view in soft luminous glow</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Colour Grade</div>
+            <div class="spec-val">Warm ivory and brass interior, contrast with deep blue-violet city outside</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Mood</div>
+            <div class="spec-val">Serene, intimate luxury, restful aspiration</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Time of Day</div>
+            <div class="spec-val">Twilight — interior lit, city just lighting up</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Style Ref</div>
+            <div class="spec-val">Architectural Digest, AD100 interior photography</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="image-card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Image 04 — Grand Living Room & View</div>
+        </div>
+        <div class="card-type">Interior · Full Spread</div>
+      </div>
+      <div class="card-body">
+        <img class="generated-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Grand Living Room Penthouse">
+        <div class="prompt-text">
+          A vast open-plan living room in a penthouse apartment with 4-metre high ceilings and a panoramic glass corner facade on two walls. Bespoke curved ivory sectional sofa facing a floor-level marble fireplace. Designer coffee table in smoked glass. Ceiling concealed linear lighting in warm white. A single oversized abstract canvas painting on the plaster feature wall to the left. Polished concrete floor with a large custom hand-knotted rug. Outside the windows, a city at night sparkles with thousands of lights extending to the horizon. Shot from a corner angle to maximise depth perception of the room. Architectural interiors editorial quality.
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Camera Angle</div>
+            <div class="spec-val">Corner diagonal, 45° to main sofa, slight wide perspective</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Focal Length</div>
+            <div class="spec-val">21mm — maximise room depth, minimal distortion</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Aperture</div>
+            <div class="spec-val">f/6.3 — front-to-back sharpness across entire room</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Lighting</div>
+            <div class="spec-val">Layered: ceiling cove, floor lamp accent, city glow from windows</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Depth of Field</div>
+            <div class="spec-val">Full depth — rug texture to window glass fully sharp</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Colour Grade</div>
+            <div class="spec-val">Warm ivory and charcoal interior, electric blue-gold night city</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Mood</div>
+            <div class="spec-val">Grandeur, refinement, private skyline ownership</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Time of Day</div>
+            <div class="spec-val">Night — 10 PM, full city light spectacle</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Style Ref</div>
+            <div class="spec-val">Peter Murdock & Vincent Van Duysen interior language</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="image-card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Image 05 — Lobby / Grand Entrance</div>
+        </div>
+        <div class="card-type">Lifestyle · Page 6</div>
+      </div>
+      <div class="card-body">
+        <img class="generated-image" src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80" alt="Grand Entrance Lobby">
+        <div class="prompt-text">
+          The grand double-height entrance lobby of a luxury residential skyscraper. Polished white Carrara marble floors with dark inlay detailing. A monumental sculptural reception desk in brushed onyx. Ceiling height of 8 metres with a dramatic geometric pendant chandelier made of hundreds of cascading crystal elements. Floor-to-ceiling glass entrance doors framing a porte-cochère outside with a parked luxury car visible beyond. Two tall tropical foliage installations flank the reception. Soft directional lighting spotlights the chandelier. A concierge in a dark uniform stands at the desk in the mid distance — slightly blurred. Hotel-grade luxury hospitality aesthetic. Shot straight on from the entrance looking in, symmetrical composition.
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Camera Angle</div>
+            <div class="spec-val">Straight-on symmetrical, eye-level at 5.5ft</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Focal Length</div>
+            <div class="spec-val">50mm — natural perspective, no distortion</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Aperture</div>
+            <div class="spec-val">f/5.6 — foreground marble sharp, concierge softly focused</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Lighting</div>
+            <div class="spec-val">Dramatic contrast: chandelier glow warm, perimeter cool ambient fill</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Depth of Field</div>
+            <div class="spec-val">Sharp to mid-distance, reception and beyond in soft focus</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Colour Grade</div>
+            <div class="spec-val">Cream-marble whites, warm gold chandelier, cool shadow perimeter</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Mood</div>
+            <div class="spec-val">Arrival ceremony, five-star hospitality, effortless prestige</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Time of Day</div>
+            <div class="spec-val">Early evening — exterior glow through glass doors</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Style Ref</div>
+            <div class="spec-val">Four Seasons / Aman Hotel lobby aesthetic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="image-card">
+      <div class="card-header">
+        <div>
+          <div class="card-label">Image 06 — Lifestyle Detail / Balcony Morning</div>
+        </div>
+        <div class="card-type">Lifestyle Close-Up · Back Cover</div>
+      </div>
+      <div class="card-body">
+        <img class="generated-image" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" alt="Balcony Morning Details">
+        <div class="prompt-text">
+          An intimate lifestyle close-up shot on a private balcony of a luxury high-rise apartment in the early morning. A white ceramic espresso cup sits on a sleek concrete balcony ledge, steam gently rising. Beyond the ledge, the city skyline stretches out in a soft morning haze — skyscrapers dissolving gently into golden hour mist. The focus is razor-sharp on the cup with extreme shallow depth of field throwing the cityscape into a beautiful creamy bokeh. The scene evokes stillness, morning ritual, and the private pleasure of urban high-rise living. Shot from slightly above the cup looking outward toward the horizon. Mood: contemplative luxury.
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-key">Camera Angle</div>
+            <div class="spec-val">Slightly overhead at 30°, looking out toward city horizon</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Focal Length</div>
+            <div class="spec-val">85mm portrait lens — natural compression</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Aperture</div>
+            <div class="spec-val">f/1.4 — razor cup focus, extreme city bokeh</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Lighting</div>
+            <div class="spec-val">Natural side-lit morning sun, soft golden backlight through steam</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Depth of Field</div>
+            <div class="spec-val">Extremely shallow — only cup rim in focus, city as dreamy bokeh</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Colour Grade</div>
+            <div class="spec-val">Warm golden morning tones, creamy highlight, soft peach-ivory haze</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Mood</div>
+            <div class="spec-val">Contemplative, slow luxury, private morning ritual</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Time of Day</div>
+            <div class="spec-val">7:00 AM — first golden light, city in soft haze</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-key">Style Ref</div>
+            <div class="spec-val">Monocle Magazine lifestyle photography</div>
+          </div>
+        </div>
+        <div class="note">
+          <span class="note-icon">✦</span>
+          <span class="note-text">This image is intentionally abstract — no architecture shown. It creates an emotional punctuation point in the brochure, allowing the reader to pause and imagine themselves in the space before the back cover copy closes the narrative.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title-text">Recommended Tools & Workflow</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="global-box">
+      <p>These prompts are optimised for <strong>Midjourney v6</strong> using the <code>--ar 16:9</code> flag for full spreads and <code>--ar 3:4</code> for portrait pages. Use <strong>--style raw</strong> to prevent over-stylisation. For DALL·E 3, prompts can be used as-is. Post-processing recommended in <strong>Adobe Lightroom</strong> using a custom architectural preset with lifted shadows and restrained highlights. Final layout assembly in <strong>Adobe InDesign</strong> with 3mm bleed.</p>
+      <div class="software-row">
+        <span class="sw-tag">Midjourney v6</span>
+        <span class="sw-tag">DALL·E 3</span>
+        <span class="sw-tag">Adobe Firefly</span>
+        <span class="sw-tag">Adobe Lightroom</span>
+        <span class="sw-tag">Adobe InDesign</span>
+        <span class="sw-tag">Adobe Photoshop</span>
+        <span class="sw-tag">Topaz Gigapixel AI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">The Meridian Residences — Visual Prompt Document</div>
+    <div class="footer-right">Prepared By Vinit Vikas</div>
+  </div>
+
+</div>
+</body>
+</html>
